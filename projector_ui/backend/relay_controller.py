@@ -42,6 +42,11 @@ class RelayController:
     CH1 (GPIO 26) -> 上一张
     CH2 (GPIO 20) -> 下一张
     CH3 (GPIO 21) -> 保留
+    
+    注意：继电器模块为低电平触发（Low Level Trigger）
+    - GPIO 低电平 -> 继电器接通
+    - GPIO 高电平 -> 继电器断开
+    使用 active_high=False 来反转逻辑，使 on() 表示接通，off() 表示断开
     """
     
     # GPIO 引脚定义
@@ -51,18 +56,22 @@ class RelayController:
     
     def __init__(self):
         """初始化继电器控制器"""
-        DeviceClass = OutputDevice if GPIO_AVAILABLE else MockOutputDevice
+        if GPIO_AVAILABLE:
+            # active_high=False: 低电平触发，on()输出低电平，off()输出高电平
+            # initial_value=False: 初始为断开状态（输出高电平）
+            self.relay_prev = OutputDevice(self.PIN_PREV, active_high=False, initial_value=False)
+            self.relay_next = OutputDevice(self.PIN_NEXT, active_high=False, initial_value=False)
+            self.relay_ch3 = OutputDevice(self.PIN_CH3, active_high=False, initial_value=False)
+        else:
+            self.relay_prev = MockOutputDevice(self.PIN_PREV)
+            self.relay_next = MockOutputDevice(self.PIN_NEXT)
+            self.relay_ch3 = MockOutputDevice(self.PIN_CH3)
+            # 模拟模式下确保初始状态为关闭
+            self.relay_prev.off()
+            self.relay_next.off()
+            self.relay_ch3.off()
         
-        self.relay_prev = DeviceClass(self.PIN_PREV)
-        self.relay_next = DeviceClass(self.PIN_NEXT)
-        self.relay_ch3 = DeviceClass(self.PIN_CH3)
-        
-        # 确保初始状态为关闭
-        self.relay_prev.off()
-        self.relay_next.off()
-        self.relay_ch3.off()
-        
-        print(f"继电器控制器初始化完成 (GPIO模式: {GPIO_AVAILABLE})")
+        print(f"继电器控制器初始化完成 (GPIO模式: {GPIO_AVAILABLE}, 低电平触发)")
     
     async def trigger(
         self, 
