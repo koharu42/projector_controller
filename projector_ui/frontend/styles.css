@@ -1,0 +1,488 @@
+/* 
+ * 幻灯机控制器样式
+ * 针对 3.5 寸触摸屏优化 (480x320)
+ */
+
+/* CSS 变量 - 暗色主题 */
+:root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-card: #1a1a24;
+    --bg-hover: #252532;
+    
+    --accent-blue: #3b82f6;
+    --accent-green: #10b981;
+    --accent-orange: #f59e0b;
+    --accent-red: #ef4444;
+    --accent-purple: #8b5cf6;
+    
+    --text-primary: #f0f0f5;
+    --text-secondary: #9090a0;
+    --text-muted: #606070;
+    
+    --border-color: #2a2a3a;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    
+    --font-main: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+/* 全局重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--bg-primary);
+    background-image: 
+        radial-gradient(ellipse at top, #1a1a2e 0%, transparent 50%),
+        radial-gradient(ellipse at bottom right, #0d1b2a 0%, transparent 50%);
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* 容器 */
+.container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 8px;
+}
+
+/* 头部 */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    margin-bottom: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.header h1 {
+    font-size: 16px;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.connection-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-orange);
+    animation: pulse 2s infinite;
+}
+
+.connection-status.connected .status-dot {
+    background: var(--accent-green);
+    animation: none;
+}
+
+.connection-status.disconnected .status-dot {
+    background: var(--accent-red);
+    animation: none;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* 主内容区 */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* 模式切换标签 */
+.mode-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid var(--border-color);
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.tab-btn:active {
+    transform: scale(0.98);
+}
+
+/* 面板 */
+.panel {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    overflow-y: auto;
+}
+
+.panel.active {
+    display: flex;
+}
+
+/* ========== 手动控制面板 ========== */
+.manual-controls {
+    flex: 1;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+}
+
+.control-btn {
+    flex: 1;
+    max-width: 140px;
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+}
+
+.control-btn .btn-icon {
+    font-size: 32px;
+}
+
+.control-btn .btn-text {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.prev-btn {
+    background: linear-gradient(145deg, #2563eb, #1d4ed8);
+    color: white;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+}
+
+.next-btn {
+    background: linear-gradient(145deg, #059669, #047857);
+    color: white;
+    box-shadow: 0 6px 20px rgba(5, 150, 105, 0.4);
+}
+
+.control-btn:active {
+    transform: scale(0.95);
+    filter: brightness(0.9);
+}
+
+.control-btn.pressing {
+    transform: scale(0.92);
+    filter: brightness(1.1);
+}
+
+.hint {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* ========== 自动控制面板 ========== */
+.auto-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    margin-bottom: 10px;
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-badge.idle {
+    background: var(--text-muted);
+    color: var(--bg-primary);
+}
+
+.status-badge.forward {
+    background: var(--accent-green);
+    color: white;
+}
+
+.status-badge.backward {
+    background: var(--accent-blue);
+    color: white;
+}
+
+.status-badge.paused {
+    background: var(--accent-orange);
+    color: white;
+}
+
+.progress-info {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* 配置区域 */
+.config-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.config-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+}
+
+.config-row label {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.config-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.config-btn {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: var(--bg-hover);
+    color: var(--text-primary);
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.config-btn:active {
+    background: var(--accent-blue);
+    transform: scale(0.95);
+}
+
+.config-value {
+    min-width: 40px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--accent-blue);
+}
+
+/* 自动控制按钮 */
+.auto-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 14px 20px;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+}
+
+.action-btn:active {
+    transform: scale(0.97);
+}
+
+.action-btn.hidden {
+    display: none;
+}
+
+.start-btn {
+    background: linear-gradient(145deg, var(--accent-green), #059669);
+    color: white;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+.pause-btn {
+    background: linear-gradient(145deg, var(--accent-orange), #d97706);
+    color: white;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+}
+
+.resume-btn {
+    background: linear-gradient(145deg, var(--accent-blue), #2563eb);
+    color: white;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.stop-btn {
+    background: linear-gradient(145deg, var(--accent-red), #dc2626);
+    color: white;
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+/* 循环计数 */
+.cycle-counter {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-secondary);
+    padding: 8px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+}
+
+.cycle-counter span:last-child {
+    font-weight: 600;
+    color: var(--accent-purple);
+    font-size: 16px;
+}
+
+/* Toast 提示 */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+.toast.hidden {
+    display: none;
+}
+
+.toast.success {
+    border-color: var(--accent-green);
+}
+
+.toast.error {
+    border-color: var(--accent-red);
+}
+
+/* 触摸优化 */
+@media (hover: none) and (pointer: coarse) {
+    .control-btn, .action-btn, .config-btn, .tab-btn {
+        cursor: default;
+    }
+}
+
+/* 横屏适配 */
+@media (orientation: landscape) and (max-height: 400px) {
+    .container {
+        padding: 4px;
+    }
+    
+    .header {
+        padding: 4px 10px;
+        margin-bottom: 4px;
+    }
+    
+    .header h1 {
+        font-size: 14px;
+    }
+    
+    .mode-tabs {
+        margin-bottom: 4px;
+    }
+    
+    .tab-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+    
+    .panel {
+        padding: 8px;
+    }
+    
+    .manual-controls {
+        gap: 8px;
+    }
+    
+    .control-btn {
+        max-width: 100px;
+    }
+    
+    .control-btn .btn-icon {
+        font-size: 24px;
+    }
+    
+    .control-btn .btn-text {
+        font-size: 12px;
+    }
+}
+

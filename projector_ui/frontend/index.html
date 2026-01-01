@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>幻灯机控制器</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部状态栏 -->
+        <header class="header">
+            <h1>🎞️ 幻灯机控制</h1>
+            <div class="connection-status" id="connectionStatus">
+                <span class="status-dot"></span>
+                <span class="status-text">连接中...</span>
+            </div>
+        </header>
+
+        <!-- 主控制区域 -->
+        <main class="main-content">
+            <!-- 模式切换 -->
+            <div class="mode-tabs">
+                <button class="tab-btn active" data-mode="manual" id="tabManual">手动遥控</button>
+                <button class="tab-btn" data-mode="auto" id="tabAuto">自动换片</button>
+            </div>
+
+            <!-- 手动控制面板 -->
+            <section class="panel manual-panel active" id="manualPanel">
+                <div class="manual-controls">
+                    <button class="control-btn prev-btn" id="btnPrev">
+                        <span class="btn-icon">◀</span>
+                        <span class="btn-text">上一张</span>
+                    </button>
+                    <button class="control-btn next-btn" id="btnNext">
+                        <span class="btn-icon">▶</span>
+                        <span class="btn-text">下一张</span>
+                    </button>
+                </div>
+                <p class="hint">点击按钮控制幻灯机</p>
+            </section>
+
+            <!-- 自动控制面板 -->
+            <section class="panel auto-panel" id="autoPanel">
+                <!-- 状态显示 -->
+                <div class="auto-status" id="autoStatus">
+                    <div class="status-badge idle" id="stateBadge">空闲</div>
+                    <div class="progress-info">
+                        <span id="progressText">--</span>
+                    </div>
+                </div>
+
+                <!-- 参数配置 -->
+                <div class="config-section">
+                    <div class="config-row">
+                        <label>换片次数 (N)</label>
+                        <div class="config-control">
+                            <button class="config-btn" id="nMinus">−</button>
+                            <span class="config-value" id="nValue">10</span>
+                            <button class="config-btn" id="nPlus">+</button>
+                        </div>
+                    </div>
+                    <div class="config-row">
+                        <label>间隔时间 (秒)</label>
+                        <div class="config-control">
+                            <button class="config-btn" id="intervalMinus">−</button>
+                            <span class="config-value" id="intervalValue">3.0</span>
+                            <button class="config-btn" id="intervalPlus">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 控制按钮 -->
+                <div class="auto-controls">
+                    <button class="action-btn start-btn" id="btnStart">
+                        <span>▶ 开始</span>
+                    </button>
+                    <button class="action-btn pause-btn hidden" id="btnPause">
+                        <span>⏸ 暂停</span>
+                    </button>
+                    <button class="action-btn resume-btn hidden" id="btnResume">
+                        <span>▶ 继续</span>
+                    </button>
+                    <button class="action-btn stop-btn hidden" id="btnStop">
+                        <span>⏹ 停止</span>
+                    </button>
+                </div>
+
+                <!-- 循环计数 -->
+                <div class="cycle-counter">
+                    <span>已完成循环: </span>
+                    <span id="cycleCount">0</span>
+                </div>
+            </section>
+        </main>
+
+        <!-- 操作反馈 -->
+        <div class="toast hidden" id="toast"></div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,12 @@
+# 胶片幻灯机控制器依赖
+
+# Web 框架
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+
+# GPIO 控制 (仅在树莓派上需要)
+gpiozero>=2.0
+
+# 可选: 如果 gpiozero 不可用，可以使用 RPi.GPIO
+# RPi.GPIO>=0.7.0
+
