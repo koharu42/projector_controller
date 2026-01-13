@@ -1,59 +1,59 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>幻灯机控制器</title>
+    <title>Slide Projector Controller</title>
     <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
     <div class="container">
-        <!-- 头部状态栏 -->
+        <!-- Header Status Bar -->
         <header class="header">
-            <h1>🎞️ 幻灯机控制</h1>
+            <h1>🎞️ Projector Control</h1>
             <div class="connection-status" id="connectionStatus">
                 <span class="status-dot"></span>
-                <span class="status-text">连接中...</span>
+                <span class="status-text">Connecting...</span>
             </div>
         </header>
 
-        <!-- 主控制区域 -->
+        <!-- Main Control Area -->
         <main class="main-content">
-            <!-- 模式切换 -->
+            <!-- Mode Tabs -->
             <div class="mode-tabs">
-                <button class="tab-btn active" data-mode="manual" id="tabManual">手动遥控</button>
-                <button class="tab-btn" data-mode="auto" id="tabAuto">自动换片</button>
+                <button class="tab-btn active" data-mode="manual" id="tabManual">Manual</button>
+                <button class="tab-btn" data-mode="auto" id="tabAuto">Auto</button>
             </div>
 
-            <!-- 手动控制面板 -->
+            <!-- Manual Control Panel -->
             <section class="panel manual-panel active" id="manualPanel">
                 <div class="manual-controls">
                     <button class="control-btn prev-btn" id="btnPrev">
                         <span class="btn-icon">◀</span>
-                        <span class="btn-text">上一张</span>
+                        <span class="btn-text">Previous</span>
                     </button>
                     <button class="control-btn next-btn" id="btnNext">
                         <span class="btn-icon">▶</span>
-                        <span class="btn-text">下一张</span>
+                        <span class="btn-text">Next</span>
                     </button>
                 </div>
-                <p class="hint">点击按钮控制幻灯机</p>
+                <p class="hint">Click buttons to control the projector</p>
             </section>
 
-            <!-- 自动控制面板 -->
+            <!-- Auto Control Panel -->
             <section class="panel auto-panel" id="autoPanel">
-                <!-- 状态显示 -->
+                <!-- Status Display -->
                 <div class="auto-status" id="autoStatus">
-                    <div class="status-badge idle" id="stateBadge">空闲</div>
+                    <div class="status-badge idle" id="stateBadge">Idle</div>
                     <div class="progress-info">
                         <span id="progressText">--</span>
                     </div>
                 </div>
 
-                <!-- 参数配置 -->
+                <!-- Config Section -->
                 <div class="config-section">
                     <div class="config-row">
-                        <label>换片次数 (N)</label>
+                        <label>Slide Count (N)</label>
                         <div class="config-control">
                             <button class="config-btn" id="nMinus">−</button>
                             <span class="config-value" id="nValue">10</span>
@@ -61,7 +61,7 @@
                         </div>
                     </div>
                     <div class="config-row">
-                        <label>间隔时间 (秒)</label>
+                        <label>Interval (sec)</label>
                         <div class="config-control">
                             <button class="config-btn" id="intervalMinus">−</button>
                             <span class="config-value" id="intervalValue">3.0</span>
@@ -70,35 +70,34 @@
                     </div>
                 </div>
 
-                <!-- 控制按钮 -->
+                <!-- Control Buttons -->
                 <div class="auto-controls">
                     <button class="action-btn start-btn" id="btnStart">
-                        <span>▶ 开始</span>
+                        <span>▶ Start</span>
                     </button>
                     <button class="action-btn pause-btn hidden" id="btnPause">
-                        <span>⏸ 暂停</span>
+                        <span>⏸ Pause</span>
                     </button>
                     <button class="action-btn resume-btn hidden" id="btnResume">
-                        <span>▶ 继续</span>
+                        <span>▶ Resume</span>
                     </button>
                     <button class="action-btn stop-btn hidden" id="btnStop">
-                        <span>⏹ 停止</span>
+                        <span>⏹ Stop</span>
                     </button>
                 </div>
 
-                <!-- 循环计数 -->
+                <!-- Cycle Counter -->
                 <div class="cycle-counter">
-                    <span>已完成循环: </span>
+                    <span>Cycles Completed: </span>
                     <span id="cycleCount">0</span>
                 </div>
             </section>
         </main>
 
-        <!-- 操作反馈 -->
+        <!-- Toast Notification -->
         <div class="toast hidden" id="toast"></div>
     </div>
 
     <script src="/static/app.js"></script>
 </body>
 </html>
-

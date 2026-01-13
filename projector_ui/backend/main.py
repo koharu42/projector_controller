@@ -92,14 +92,14 @@ async def root():
 
 @app.post("/api/manual")
 async def manual_control(request: ManualControlRequest):
-    """手动控制：上一张/下一张"""
+    """Manual control: previous/next"""
     if request.action not in ("prev", "next"):
-        return {"success": False, "error": "无效操作"}
+        return {"success": False, "error": "Invalid action"}
     
-    # 检查是否在自动模式运行中
+    # Check if auto mode is running
     auto_changer = get_auto_changer()
     if auto_changer.is_running():
-        return {"success": False, "error": "自动模式运行中，请先停止"}
+        return {"success": False, "error": "Auto mode is running, please stop first"}
     
     controller = get_relay_controller()
     success = await controller.trigger(request.action)

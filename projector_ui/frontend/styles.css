@@ -1,9 +1,9 @@
 /* 
- * 幻灯机控制器样式
- * 针对 3.5 寸触摸屏优化 (480x320)
+ * Slide Projector Controller Styles
+ * Optimized for 3.5-inch touch screen (480x320)
  */
 
-/* CSS 变量 - 暗色主题 */
+/* CSS Variables - Dark Theme */
 :root {
     --bg-primary: #0a0a0f;
     --bg-secondary: #12121a;
@@ -30,7 +30,7 @@
     --font-main: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 
-/* 全局重置 */
+/* Global Reset */
 * {
     margin: 0;
     padding: 0;
@@ -54,7 +54,7 @@ body {
     line-height: 1.4;
 }
 
-/* 容器 */
+/* Container */
 .container {
     height: 100%;
     display: flex;
@@ -64,7 +64,7 @@ body {
     padding: 8px;
 }
 
-/* 头部 */
+/* Header */
 .header {
     display: flex;
     justify-content: space-between;
@@ -116,7 +116,7 @@ body {
     50% { opacity: 0.5; }
 }
 
-/* 主内容区 */
+/* Main Content */
 .main-content {
     flex: 1;
     display: flex;
@@ -124,7 +124,7 @@ body {
     overflow: hidden;
 }
 
-/* 模式切换标签 */
+/* Mode Switch Tabs */
 .mode-tabs {
     display: flex;
     gap: 8px;
@@ -156,7 +156,7 @@ body {
     transform: scale(0.98);
 }
 
-/* 面板 */
+/* Panel */
 .panel {
     display: none;
     flex: 1;
@@ -172,7 +172,7 @@ body {
     display: flex;
 }
 
-/* ========== 手动控制面板 ========== */
+/* ========== Manual Control Panel ========== */
 .manual-controls {
     flex: 1;
     display: flex;
@@ -235,7 +235,7 @@ body {
     margin-top: 8px;
 }
 
-/* ========== 自动控制面板 ========== */
+/* ========== Auto Control Panel ========== */
 .auto-status {
     display: flex;
     justify-content: space-between;
@@ -279,7 +279,7 @@ body {
     color: var(--text-secondary);
 }
 
-/* 配置区域 */
+/* Config Section */
 .config-section {
     display: flex;
     flex-direction: column;
@@ -333,7 +333,7 @@ body {
     color: var(--accent-blue);
 }
 
-/* 自动控制按钮 */
+/* Auto Control Buttons */
 .auto-controls {
     display: flex;
     gap: 10px;
@@ -384,7 +384,7 @@ body {
     box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
 }
 
-/* 循环计数 */
+/* Cycle Counter */
 .cycle-counter {
     text-align: center;
     font-size: 13px;
@@ -400,7 +400,7 @@ body {
     font-size: 16px;
 }
 
-/* Toast 提示 */
+/* Toast Notification */
 .toast {
     position: fixed;
     bottom: 20px;
@@ -434,14 +434,14 @@ body {
     border-color: var(--accent-red);
 }
 
-/* 触摸优化 */
+/* Touch Optimization */
 @media (hover: none) and (pointer: coarse) {
     .control-btn, .action-btn, .config-btn, .tab-btn {
         cursor: default;
     }
 }
 
-/* 横屏适配 */
+/* Landscape Adaptation */
 @media (orientation: landscape) and (max-height: 400px) {
     .container {
         padding: 4px;
@@ -485,4 +485,3 @@ body {
         font-size: 12px;
     }
 }
-

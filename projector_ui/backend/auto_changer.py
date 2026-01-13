@@ -24,8 +24,8 @@ class AutoChangerState(Enum):
 class AutoChangerStatus:
     """自动换片器状态信息"""
     state: AutoChangerState = AutoChangerState.IDLE
-    n: int = 10                    # 每个方向的换片次数
-    interval: float = 3.0          # 两次换片之间的间隔（秒）
+    n: int = 60                    # 每个方向的换片次数
+    interval: float = 5.0          # 两次换片之间的间隔（秒）
     current_direction: str = ""    # 当前方向 "forward" 或 "backward"
     current_count: int = 0         # 当前方向已完成的次数
     total_cycles: int = 0          # 已完成的完整循环次数
@@ -82,7 +82,7 @@ class AutoChanger:
             self.status.current_direction = "forward"
             self.status.current_count = 0
             self.status.state = AutoChangerState.FORWARD
-            await self._notify_status()
+            # 不在此处通知状态，避免显示 0/N，等第一次操作完成后自然通知 1/N
             
             for i in range(self.status.n):
                 if self._stop_flag:
@@ -105,11 +105,17 @@ class AutoChanger:
             if self._stop_flag:
                 break
             
+            # 在切换方向前等待间隔时间，让用户能看到 N/N 状态
+            await self._interruptible_sleep(self.status.interval)
+            
+            if self._stop_flag:
+                break
+            
             # 向后（上一张）N 次
             self.status.current_direction = "backward"
             self.status.current_count = 0
             self.status.state = AutoChangerState.BACKWARD
-            await self._notify_status()
+            # 不在此处通知状态，避免显示 0/N，等第一次操作完成后自然通知 1/N
             
             for i in range(self.status.n):
                 if self._stop_flag:
@@ -132,6 +138,9 @@ class AutoChanger:
             if not self._stop_flag:
                 self.status.total_cycles += 1
                 await self._notify_status()
+                
+                # 在切换方向前等待间隔时间，让用户能看到 N/N 状态
+                await self._interruptible_sleep(self.status.interval)
         
         # 循环结束，恢复空闲状态
         self.status.state = AutoChangerState.IDLE

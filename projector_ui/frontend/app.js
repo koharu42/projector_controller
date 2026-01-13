@@ -1,5 +1,5 @@
 /**
- * 幻灯机控制器前端逻辑
+ * Slide Projector Controller Frontend Logic
  */
 
 class ProjectorController {
@@ -27,25 +27,25 @@ class ProjectorController {
     }
     
     bindElements() {
-        // 连接状态
+        // Connection status
         this.connectionStatus = document.getElementById('connectionStatus');
         
-        // 标签页
+        // Tabs
         this.tabManual = document.getElementById('tabManual');
         this.tabAuto = document.getElementById('tabAuto');
         this.manualPanel = document.getElementById('manualPanel');
         this.autoPanel = document.getElementById('autoPanel');
         
-        // 手动控制
+        // Manual control
         this.btnPrev = document.getElementById('btnPrev');
         this.btnNext = document.getElementById('btnNext');
         
-        // 自动控制 - 状态
+        // Auto control - Status
         this.stateBadge = document.getElementById('stateBadge');
         this.progressText = document.getElementById('progressText');
         this.cycleCount = document.getElementById('cycleCount');
         
-        // 自动控制 - 配置
+        // Auto control - Config
         this.nValue = document.getElementById('nValue');
         this.intervalValue = document.getElementById('intervalValue');
         this.nMinus = document.getElementById('nMinus');
@@ -53,7 +53,7 @@ class ProjectorController {
         this.intervalMinus = document.getElementById('intervalMinus');
         this.intervalPlus = document.getElementById('intervalPlus');
         
-        // 自动控制 - 按钮
+        // Auto control - Buttons
         this.btnStart = document.getElementById('btnStart');
         this.btnPause = document.getElementById('btnPause');
         this.btnResume = document.getElementById('btnResume');
@@ -64,27 +64,27 @@ class ProjectorController {
     }
     
     bindEvents() {
-        // 标签页切换
+        // Tab switching
         this.tabManual.addEventListener('click', () => this.switchMode('manual'));
         this.tabAuto.addEventListener('click', () => this.switchMode('auto'));
         
-        // 手动控制
+        // Manual control
         this.btnPrev.addEventListener('click', () => this.manualControl('prev'));
         this.btnNext.addEventListener('click', () => this.manualControl('next'));
         
-        // 添加触摸反馈
+        // Add touch feedback
         [this.btnPrev, this.btnNext].forEach(btn => {
             btn.addEventListener('touchstart', () => btn.classList.add('pressing'));
             btn.addEventListener('touchend', () => btn.classList.remove('pressing'));
         });
         
-        // 自动控制 - 配置
+        // Auto control - Config
         this.nMinus.addEventListener('click', () => this.adjustConfig('n', -1));
         this.nPlus.addEventListener('click', () => this.adjustConfig('n', 1));
         this.intervalMinus.addEventListener('click', () => this.adjustConfig('interval', -0.5));
         this.intervalPlus.addEventListener('click', () => this.adjustConfig('interval', 0.5));
         
-        // 自动控制 - 操作
+        // Auto control - Actions
         this.btnStart.addEventListener('click', () => this.autoControl('start'));
         this.btnPause.addEventListener('click', () => this.autoControl('pause'));
         this.btnResume.addEventListener('click', () => this.autoControl('resume'));
@@ -101,19 +101,19 @@ class ProjectorController {
             this.ws = new WebSocket(wsUrl);
             
             this.ws.onopen = () => {
-                console.log('WebSocket 已连接');
+                console.log('WebSocket connected');
                 this.updateConnectionStatus('connected');
                 this.clearReconnectTimer();
             };
             
             this.ws.onclose = () => {
-                console.log('WebSocket 已断开');
+                console.log('WebSocket disconnected');
                 this.updateConnectionStatus('disconnected');
                 this.scheduleReconnect();
             };
             
             this.ws.onerror = (error) => {
-                console.error('WebSocket 错误:', error);
+                console.error('WebSocket error:', error);
             };
             
             this.ws.onmessage = (event) => {
@@ -121,11 +121,11 @@ class ProjectorController {
                     const message = JSON.parse(event.data);
                     this.handleMessage(message);
                 } catch (e) {
-                    console.error('消息解析错误:', e);
+                    console.error('Message parse error:', e);
                 }
             };
         } catch (e) {
-            console.error('WebSocket 连接失败:', e);
+            console.error('WebSocket connection failed:', e);
             this.scheduleReconnect();
         }
     }
@@ -149,9 +149,9 @@ class ProjectorController {
         this.connectionStatus.className = 'connection-status ' + state;
         const textEl = this.connectionStatus.querySelector('.status-text');
         const texts = {
-            'connected': '已连接',
-            'disconnected': '已断开',
-            'connecting': '连接中...'
+            'connected': 'Connected',
+            'disconnected': 'Disconnected',
+            'connecting': 'Connecting...'
         };
         textEl.textContent = texts[state] || state;
     }
@@ -162,21 +162,21 @@ class ProjectorController {
                 this.updateStatus(message.data);
                 break;
             case 'manual_action':
-                // 手动操作反馈
-                const actionText = message.data.action === 'prev' ? '上一张' : '下一张';
+                // Manual action feedback
+                const actionText = message.data.action === 'prev' ? 'Previous' : 'Next';
                 if (message.data.success) {
                     this.showToast(`${actionText} ✓`, 'success');
                 } else {
-                    this.showToast(`${actionText} 失败`, 'error');
+                    this.showToast(`${actionText} Failed`, 'error');
                 }
                 break;
             case 'pong':
-                // 心跳响应
+                // Heartbeat response
                 break;
         }
     }
     
-    // ========== API 调用 ==========
+    // ========== API Calls ==========
     
     async loadInitialStatus() {
         try {
@@ -186,7 +186,7 @@ class ProjectorController {
                 this.updateStatus(data.status);
             }
         } catch (e) {
-            console.error('获取状态失败:', e);
+            console.error('Failed to get status:', e);
         }
     }
     
@@ -200,11 +200,11 @@ class ProjectorController {
             const data = await response.json();
             
             if (!data.success) {
-                this.showToast(data.error || '操作失败', 'error');
+                this.showToast(data.error || 'Operation failed', 'error');
             }
         } catch (e) {
-            console.error('手动控制失败:', e);
-            this.showToast('网络错误', 'error');
+            console.error('Manual control failed:', e);
+            this.showToast('Network error', 'error');
         }
     }
     
@@ -219,11 +219,11 @@ class ProjectorController {
             if (data.success) {
                 this.updateStatus(data.status);
             } else {
-                this.showToast(data.error || '操作失败', 'error');
+                this.showToast(data.error || 'Operation failed', 'error');
             }
         } catch (e) {
-            console.error('自动控制失败:', e);
-            this.showToast('网络错误', 'error');
+            console.error('Auto control failed:', e);
+            this.showToast('Network error', 'error');
         }
     }
     
@@ -235,7 +235,7 @@ class ProjectorController {
             if (newValue === this.status.n) return;
         } else {
             newValue = Math.max(0.5, Math.min(60, this.status.interval + delta));
-            newValue = Math.round(newValue * 10) / 10; // 保留一位小数
+            newValue = Math.round(newValue * 10) / 10; // Keep one decimal place
             if (newValue === this.status.interval) return;
         }
         
@@ -252,20 +252,20 @@ class ProjectorController {
                 this.updateStatus(data.status);
             }
         } catch (e) {
-            console.error('配置调整失败:', e);
+            console.error('Config adjustment failed:', e);
         }
     }
     
-    // ========== UI 更新 ==========
+    // ========== UI Updates ==========
     
     switchMode(mode) {
         this.currentMode = mode;
         
-        // 更新标签页
+        // Update tabs
         this.tabManual.classList.toggle('active', mode === 'manual');
         this.tabAuto.classList.toggle('active', mode === 'auto');
         
-        // 更新面板
+        // Update panels
         this.manualPanel.classList.toggle('active', mode === 'manual');
         this.autoPanel.classList.toggle('active', mode === 'auto');
     }
@@ -273,50 +273,50 @@ class ProjectorController {
     updateStatus(status) {
         this.status = { ...this.status, ...status };
         
-        // 更新配置显示
+        // Update config display
         this.nValue.textContent = this.status.n;
         this.intervalValue.textContent = this.status.interval.toFixed(1);
         this.cycleCount.textContent = this.status.total_cycles;
         
-        // 更新状态徽章
+        // Update status badge
         const stateTexts = {
-            'idle': '空闲',
-            'forward': '下一张',
-            'backward': '上一张',
-            'paused': '已暂停'
+            'idle': 'Idle',
+            'forward': 'Forward',
+            'backward': 'Backward',
+            'paused': 'Paused'
         };
         this.stateBadge.textContent = stateTexts[this.status.state] || this.status.state;
         this.stateBadge.className = 'status-badge ' + this.status.state;
         
-        // 更新进度
+        // Update progress
         if (this.status.state === 'idle') {
             this.progressText.textContent = '--';
         } else {
-            const dir = this.status.current_direction === 'forward' ? '下一张' : '上一张';
+            const dir = this.status.current_direction === 'forward' ? 'Forward' : 'Backward';
             this.progressText.textContent = `${dir}: ${this.status.current_count}/${this.status.n}`;
         }
         
-        // 更新按钮显示
+        // Update button display
         this.updateAutoButtons();
     }
     
     updateAutoButtons() {
         const state = this.status.state;
         
-        // 隐藏所有按钮
+        // Hide all buttons
         this.btnStart.classList.add('hidden');
         this.btnPause.classList.add('hidden');
         this.btnResume.classList.add('hidden');
         this.btnStop.classList.add('hidden');
         
-        // 根据状态显示对应按钮
+        // Show buttons based on state
         if (state === 'idle') {
             this.btnStart.classList.remove('hidden');
         } else if (state === 'paused') {
             this.btnResume.classList.remove('hidden');
             this.btnStop.classList.remove('hidden');
         } else {
-            // forward 或 backward
+            // forward or backward
             this.btnPause.classList.remove('hidden');
             this.btnStop.classList.remove('hidden');
         }
@@ -326,12 +326,12 @@ class ProjectorController {
         this.toast.textContent = message;
         this.toast.className = 'toast ' + type;
         
-        // 显示
+        // Show
         requestAnimationFrame(() => {
             this.toast.classList.add('show');
         });
         
-        // 2秒后隐藏
+        // Hide after 2 seconds
         setTimeout(() => {
             this.toast.classList.remove('show');
             setTimeout(() => {
@@ -341,8 +341,7 @@ class ProjectorController {
     }
 }
 
-// 启动应用
+// Start application
 document.addEventListener('DOMContentLoaded', () => {
     window.app = new ProjectorController();
 });
-
