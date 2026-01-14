@@ -58,31 +58,86 @@ python main.py
 
 ## 开机自启动（可选）
 
-创建 systemd 服务文件 `/etc/systemd/system/projector.service`：
+使用 systemd 服务实现树莓派开机自动启动。
+
+### 1. 创建服务文件
+
+```bash
+sudo nano /etc/systemd/system/projector.service
+```
+
+填入以下内容：
 
 ```ini
 [Unit]
-Description=Projector Controller
+Description=胶片幻灯机控制器
+# 等待网络就绪后启动
 After=network.target
 
 [Service]
 Type=simple
+# 运行用户（改成你的用户名）
 User=pi
+# 项目工作目录
 WorkingDirectory=/home/pi/projector_controller/projector_ui/backend
+# 启动命令
 ExecStart=/usr/bin/python3 main.py
+# 崩溃后自动重启
 Restart=always
-RestartSec=3
+RestartSec=5
+# 环境变量
+Environment=PYTHONUNBUFFERED=1
 
 [Install]
 WantedBy=multi-user.target
 ```
 
-启用服务：
+> **使用虚拟环境？** 如果在 venv 中安装了依赖，需要修改启动命令：
+> ```ini
+> ExecStart=/home/pi/projector_controller/venv/bin/python main.py
+> ```
+
+### 2. 启用并启动服务
 
 ```bash
+# 重新加载 systemd 配置
+sudo systemctl daemon-reload
+
+# 设置开机自启动
 sudo systemctl enable projector
+
+# 立即启动服务
 sudo systemctl start projector
 ```
+
+### 3. 常用管理命令
+
+```bash
+# 查看服务状态
+sudo systemctl status projector
+
+# 查看实时日志
+sudo journalctl -u projector -f
+
+# 停止服务
+sudo systemctl stop projector
+
+# 重启服务
+sudo systemctl restart projector
+
+# 禁用开机自启
+sudo systemctl disable projector
+```
+
+### 4. 注意事项
+
+- **路径修改**：请根据实际情况修改 `WorkingDirectory` 和 `ExecStart` 中的路径
+- **用户权限**：`User=pi` 需要改成你实际使用的用户名
+- **GPIO 权限**：确保运行用户有 GPIO 访问权限，如果没有可执行：
+  ```bash
+  sudo usermod -aG gpio pi
+  ```
+- **先测试**：建议先手动运行 `python3 main.py` 确保程序正常，再配置 systemd
 
 ## 项目结构
 
